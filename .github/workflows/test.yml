@@ -27,6 +27,15 @@ jobs:
       - name: Run tests
         run: pytest -v
 
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-${{ matrix.python-version }}
+          path: |
+            coverage.xml
+            report.xml
+
   ci-required:
     needs: [test]
     runs-on: ubuntu-latest

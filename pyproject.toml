@@ -1,4 +1,4 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers --cov=src --cov-report=term-missing --cov-fail-under=90"
+addopts = "-ra --strict-markers --cov=src --cov-report=term-missing --cov-report=xml --cov-fail-under=90 --junitxml=report.xml"
 pythonpath = ["src"]
